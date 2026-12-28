@@ -1,0 +1,22 @@
+{
+  "title": "E000080: Format of the rules in a memory file (bullets, numbered list, prose, YAML, JSON) and rule following of a local 7B model: is the bullet list within 2 points of the best format?",
+  "upload_type": "dataset",
+  "description": "Memory files for coding agents come as bullet lists, numbered lists, prose, YAML or JSON. We wrote the same nine checkable rules in these five formats and asked a local 4-bit 7B model (Qwen2.5-7B-Instruct) 72 questions that invite a violation of one rule (3600 answers over 5 file layouts). The rules were followed in 81.7% (bullets), 79.2% (numbered), 80.6% (prose), 83.9% (YAML) and 79.2% (JSON) of answers. The bullet list was shown within 2 points only of the numbered list; against YAML (-2.2 pp, interval -6.7 to +1.9), prose and JSON the intervals were too wide. No format was clearly better; JSON hurt the rule about a quoted literal. Code in this record is released under the MIT License; text and results under CC BY 4.0.",
+  "creators": [
+    {
+      "name": "Gomes de Barros, Vinicius",
+      "orcid": "0009-0008-5124-9603"
+    }
+  ],
+  "keywords": [
+    "memory files",
+    "format",
+    "YAML",
+    "JSON",
+    "non-inferiority",
+    "Qwen2.5"
+  ],
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "publication_date": "2026-12-28"
+}

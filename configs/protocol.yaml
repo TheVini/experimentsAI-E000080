@@ -1,0 +1,12 @@
+# E000080 protocol (fixed before the first final run)
+probe_seed: 20261280
+per_kind: 8
+paraphrases: 5         # 5 memory-file draws: header and rule order change; same orders in every format
+arms: [bullets, numbered, prose, yaml, json]
+max_len: 4096
+max_new_tokens: 320
+margin_pp: 2.0
+baseline_gate: [0.30, 0.90]   # mean rule following of the bullets arm on soft probes
+bootstrap: 10000
+bootstrap_seed: 20261281
+model: Qwen/Qwen2.5-7B-Instruct-AWQ (vLLM, greedy)

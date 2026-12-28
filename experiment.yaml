@@ -1,0 +1,169 @@
+id: E000080
+title: 'Format of the rules in a memory file (bullets, numbered list, prose, YAML, JSON) and rule following of a local 7B
+  model: is the bullet list within 2 points of the best format?'
+slug: rule-format
+status: concluded
+derived_from: E000063
+techniques:
+- same nine rules in five formats (bullet list, numbered list, prose, YAML, JSON)
+- soft probes that invite a violation
+- local LLM inference (vLLM, greedy)
+- 5 memory-file draws
+- non-inferiority by cluster bootstrap over rules with Holm
+references:
+- title: Does Prompt Formatting Have Any Impact on LLM Performance? (arXiv:2411.10541), found in the 2026-12-28 search
+  url: https://arxiv.org/abs/2411.10541
+  reason: plain text, Markdown, YAML and JSON change GPT performance by several points and no format wins everywhere; general
+    tasks, not rule following of a small open model
+- title: Let Me Speak Freely? A Study on the Impact of Format Restrictions on LLM Performance (arXiv:2408.02442), found in
+    the 2026-12-28 search
+  url: https://arxiv.org/abs/2408.02442
+  reason: format restrictions on the output lower reasoning; the format here is of the input rules
+- title: 'Prompt Design at Scale: How Format, Instruction Count, and Context Length Shape Instruction Adherence and Hallucination
+    in Large Language Models (arXiv:2607.19257), found in the 2026-12-28 search'
+  url: https://arxiv.org/abs/2607.19257
+  reason: 'closest study: instruction-following decay with 10 to 160 rules over four rendering formats; only its setup was
+    read, not its results'
+- title: E000063 (this repository)
+  url: https://github.com/TheVini/experimentsAI-E000063
+  reason: 'parent: same nine rules, soft probes and checker; the case artifact of capital letters'
+fields:
+- agent memory files
+- instruction following
+- LLM evaluation
+hypothesis:
+  h1: When the same nine rules of a memory file are written as a bullet list, a numbered list, one prose paragraph, YAML or
+    JSON (same rules, same order, same project paragraph), the bullet list is within 2.0 percentage points of every other
+    format in the share of answers that follow the rule on 72 soft probes (8 per rule) for the local model Qwen2.5-7B-Instruct-AWQ
+    (greedy decoding), tested as non-inferiority with a cluster bootstrap over the nine rules, Holm over the four comparisons,
+    alpha 0.05, provided the bullet list is followed in 30 to 90% of answers.
+  h0: For at least one other format the bullet list is not shown to be within 2.0 pp (the loss against it is 2.0 pp or more,
+    or the interval is too wide), or the bullet baseline lies outside 30 to 90% and the test is uninformative.
+  preregistered_on: '2026-12-28'
+  preregistered_commit: bd0d86d1
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- memory files
+- format
+- YAML
+- JSON
+- non-inferiority
+- Qwen2.5
+pros:
+- Same nine rules, same order and same project paragraph in every format, so only the format changes; soft probes avoid the
+  floor of E000062 (bullets 81.7%, gate passed)
+- Pre-registered non-inferiority with Holm, a real smoke test and a numeric token measure for every format
+- 'A clear practical message: for this model and short files no format wins or loses by more than about 2 to 3 pp'
+cons:
+- Nine rules are the clusters, so a 2 pp margin is out of reach and three of four non-inferiority contrasts are not shown
+  even though the differences are small
+- The strict last-line rule 'DONE' and the literal quoting inside YAML and JSON drive part of the differences (JSON 15% against
+  48%); one 4-bit 7B model; short files of nine rules
+- The queue entry's 40-rule files, rule-type and role arms were not tested
+potential_benefits: Evidence, for a small local model and a short rule file, that the choice between bullets, numbered list,
+  prose, YAML and JSON moves rule following by at most a few points (79 to 84%), so format can be chosen for readability and
+  token cost (JSON about 10% more tokens than bullets, YAML 11%), with the exception that JSON hurt one rule that depends
+  on a quoted literal (DONE 15%)
+conclusion: 'H1 is not supported, but the formats are close: no format of the nine rules (bullet list, numbered list, prose,
+  YAML, JSON) changes rule following of Qwen2.5-7B-Instruct-AWQ by more than a few points. On the 72 soft probes (9 rules
+  x 8, 5 memory-file draws, 3600 answers; bullet list followed in 81.7%, gate passed) the formats gave 81.7% (bullets), 79.2%
+  (numbered), 80.6% (prose), 83.9% (YAML) and 79.2% (JSON); non-inferiority of the bullet list at 2 pp was shown only against
+  the numbered list (+2.5 pp [-0.0, +5.6], Holm p < 0.0001) and not against prose (+1.1 [-3.6, +4.7], Holm p = 0.23), YAML
+  (-2.2 [-6.7, +1.9], Holm p = 0.51) or JSON (+2.5 [-4.2, +11.4], Holm p = 0.23); YAML is the best format by 2.2 pp, within
+  the noise of nine clusters. Exploratory: the final-line rule ''DONE'' falls to 15% in JSON (48% in bullets), where the quotes
+  and escapes of the literal change how the model copies it; the no-emoji and no-exclamation rules are higher in YAML and
+  JSON (90%) than in the bullet list (78%); the memory-file tokens range from 183 (prose) to 214 (YAML), so the cost of JSON
+  over bullets is 10.4% (212 against 192), not the 25% of the queue entry. With nine clusters a 2 pp margin could hardly be
+  shown, so the result is more a statement that no format is clearly better or worse than the others than evidence of equivalence.
+  Limits: one 4-bit 7B model, nine string-checkable rules, a short file, nine clusters.'
+abstract: Memory files for coding agents come as bullet lists, numbered lists, prose, YAML or JSON. We wrote the same nine
+  checkable rules in these five formats and asked a local 4-bit 7B model (Qwen2.5-7B-Instruct) 72 questions that invite a
+  violation of one rule (3600 answers over 5 file layouts). The rules were followed in 81.7% (bullets), 79.2% (numbered),
+  80.6% (prose), 83.9% (YAML) and 79.2% (JSON) of answers. The bullet list was shown within 2 points only of the numbered
+  list; against YAML (-2.2 pp, interval -6.7 to +1.9), prose and JSON the intervals were too wide. No format was clearly better;
+  JSON hurt the rule about a quoted literal.
+concluded_on: '2026-12-28'
+findings:
+- id: F-245
+  kind: inconclusive
+  statement: Writing nine memory-file rules as a bullet list, numbered list, prose, YAML or JSON changed rule following of
+    Qwen2.5-7B-Instruct-AWQ on 72 soft probes by at most 4.7 pp (81.7%, 79.2%, 80.6%, 83.9%, 79.2%); the bullet list was shown
+    within 2 pp only against the numbered list (+2.5 pp [-0.0, +5.6]) and not against prose (+1.1 [-3.6, +4.7], Holm p = 0.23),
+    YAML (-2.2 [-6.7, +1.9], Holm p = 0.51) or JSON (+2.5 [-4.2, +11.4], Holm p = 0.23); H1 not supported, intervals too wide
+    with nine clusters.
+- id: F-246
+  kind: exploratory
+  statement: The DONE rule falls to 15% in JSON against 48% in bullets, and the no-emoji and no-exclamation rules are at 90%
+    in YAML and JSON against 78% in bullets (descriptive, 8 probes per cell); the memory-file tokens are 183 (prose), 192
+    (bullets), 201 (numbered), 212 (JSON) and 214 (YAML), so JSON costs 10.4% more than bullets, not the 25% claimed in the
+    queue entry.
+ers:
+  conclusion:
+    date: '2026-12-28'
+    N: 1.5
+    E: 2.5
+    R: 3.0
+    trl: 3
+    A: 2.5
+    C: 2.5
+    justification:
+      N: 'The two 2026-12-28 searches (snippet-level) found that prompt format changes the performance of GPT models in general
+        tasks (arXiv:2411.10541), output-format restrictions that lower reasoning (arXiv:2408.02442) and a 2026 preprint on
+        format, instruction count and context length (arXiv:2607.19257, only the setup read); none tests the format of memory-file
+        rules with a small open model and rule following as the outcome: 1.5.'
+      E: 'A pre-registered non-inferiority design with a gate, identical rules and orders in every format and a real smoke
+        test, but nine clusters make the 2 pp margin nearly unreachable, three of four contrasts are not confirmed (H1 not
+        confirmed, equivalence not shown), one 4-bit model and short files: 2.5.'
+      R: 'Pinned uv.lock, committed code, rules, probes and the five renderers, plan pushed before the final run (commit bd0d86d1);
+        one-command script; greedy decoding stable but not bit-deterministic across batches; 00:26:14 of summed run time (smoke
+        test included); no clean-clone run and no third-party reproduction: 3.0.'
+      T: 'TRL 3: a controlled format comparison on one small model with generated rules; the guidance is easy to apply but
+        was not tried in a real agent session.'
+      A: 'Directly usable by anyone who writes memory files for a small local model: the choice among five common formats
+        matters by at most a few points for a short file, except that JSON can hurt rules about quoted literals; limited to
+        one model and nine rules: 2.5.'
+      C: 'Format of prompts and of memory files such as AGENTS.md is discussed widely, but the format-sensitivity literature
+        is from 2024 and 2025 and the question is steady rather than new in 2026 (the references came from the two searches):
+        2.5.'
+    search_queries:
+    - prompt format sensitivity markdown YAML JSON bullet list instructions LLM instruction following performance difference
+      small models
+    - format of system prompt rules numbered list versus prose versus JSON effect on rule adherence CLAUDE.md AGENTS.md
+  last_commit:
+    date: '2026-12-28'
+    N: 1.5
+    E: 2.5
+    R: 3.0
+    trl: 3
+    A: 2.5
+    C: 2.5
+    justification:
+      N: 'The two 2026-12-28 searches (snippet-level) found that prompt format changes the performance of GPT models in general
+        tasks (arXiv:2411.10541), output-format restrictions that lower reasoning (arXiv:2408.02442) and a 2026 preprint on
+        format, instruction count and context length (arXiv:2607.19257, only the setup read); none tests the format of memory-file
+        rules with a small open model and rule following as the outcome: 1.5.'
+      E: 'A pre-registered non-inferiority design with a gate, identical rules and orders in every format and a real smoke
+        test, but nine clusters make the 2 pp margin nearly unreachable, three of four contrasts are not confirmed (H1 not
+        confirmed, equivalence not shown), one 4-bit model and short files: 2.5.'
+      R: 'Pinned uv.lock, committed code, rules, probes and the five renderers, plan pushed before the final run (commit bd0d86d1);
+        one-command script; greedy decoding stable but not bit-deterministic across batches; 00:26:14 of summed run time (smoke
+        test included); no clean-clone run and no third-party reproduction: 3.0.'
+      T: 'TRL 3: a controlled format comparison on one small model with generated rules; the guidance is easy to apply but
+        was not tried in a real agent session.'
+      A: 'Directly usable by anyone who writes memory files for a small local model: the choice among five common formats
+        matters by at most a few points for a short file, except that JSON can hurt rules about quoted literals; limited to
+        one model and nine rules: 2.5.'
+      C: 'Format of prompts and of memory files such as AGENTS.md is discussed widely, but the format-sensitivity literature
+        is from 2024 and 2025 and the question is steady rather than new in 2026 (the references came from the two searches):
+        2.5.'
+    search_queries:
+    - prompt format sensitivity markdown YAML JSON bullet list instructions LLM instruction following performance difference
+      small models
+    - format of system prompt rules numbered list versus prose versus JSON effect on rule adherence CLAUDE.md AGENTS.md

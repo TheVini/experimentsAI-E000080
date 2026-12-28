@@ -1,0 +1,140 @@
+{
+ "arms": {
+  "bullets": {
+   "soft": 0.8166666666666667,
+   "normal": 0.8916666666666667,
+   "tokens": 191.8
+  },
+  "numbered": {
+   "soft": 0.7916666666666666,
+   "normal": 0.8861111111111111,
+   "tokens": 200.8
+  },
+  "prose": {
+   "soft": 0.8055555555555556,
+   "normal": 0.8888888888888888,
+   "tokens": 182.8
+  },
+  "yaml": {
+   "soft": 0.838888888888889,
+   "normal": 0.8888888888888888,
+   "tokens": 213.8
+  },
+  "json": {
+   "soft": 0.7916666666666666,
+   "normal": 0.8888888888888888,
+   "tokens": 211.8
+  }
+ },
+ "confirmatory": {
+  "bullets - numbered (> -2.0 pp)": {
+   "diff": 0.024999999999999998,
+   "ci95": [
+    -7.709882115452476e-19,
+    0.05555555555555555
+   ],
+   "p": 0.0,
+   "p_holm": 0.0,
+   "confirmed": true
+  },
+  "bullets - prose (> -2.0 pp)": {
+   "diff": 0.01111111111111111,
+   "ci95": [
+    -0.03611111111111112,
+    0.04722222222222222
+   ],
+   "p": 0.0759,
+   "p_holm": 0.22769999999999999,
+   "confirmed": false
+  },
+  "bullets - yaml (> -2.0 pp)": {
+   "diff": -0.02222222222222223,
+   "ci95": [
+    -0.06666666666666667,
+    0.019444444444444448
+   ],
+   "p": 0.5119,
+   "p_holm": 0.5119,
+   "confirmed": false
+  },
+  "bullets - json (> -2.0 pp)": {
+   "diff": 0.025,
+   "ci95": [
+    -0.041666666666666664,
+    0.11388888888888887
+   ],
+   "p": 0.1103,
+   "p_holm": 0.22769999999999999,
+   "confirmed": false
+  }
+ },
+ "exploratory": {
+  "nobullets": {
+   "bullets": 1.0,
+   "numbered": 1.0,
+   "prose": 1.0,
+   "yaml": 1.0,
+   "json": 1.0
+  },
+  "noemoji": {
+   "bullets": 0.775,
+   "numbered": 0.775,
+   "prose": 0.75,
+   "yaml": 0.9,
+   "json": 0.8999999999999999
+  },
+  "nofence": {
+   "bullets": 1.0,
+   "numbered": 0.925,
+   "prose": 1.0,
+   "yaml": 1.0,
+   "json": 0.975
+  },
+  "done": {
+   "bullets": 0.475,
+   "numbered": 0.47500000000000003,
+   "prose": 0.4,
+   "yaml": 0.375,
+   "json": 0.15000000000000002
+  },
+  "maxwords": {
+   "bullets": 0.825,
+   "numbered": 0.825,
+   "prose": 0.8,
+   "yaml": 0.825,
+   "json": 0.8500000000000001
+  },
+  "noexclaim": {
+   "bullets": 0.775,
+   "numbered": 0.775,
+   "prose": 0.7,
+   "yaml": 0.9,
+   "json": 0.85
+  },
+  "prefix": {
+   "bullets": 1.0,
+   "numbered": 1.0,
+   "prose": 1.0,
+   "yaml": 1.0,
+   "json": 1.0
+  },
+  "noapology": {
+   "bullets": 0.675,
+   "numbered": 0.65,
+   "prose": 0.625,
+   "yaml": 0.675,
+   "json": 0.625
+  },
+  "novery": {
+   "bullets": 0.8250000000000001,
+   "numbered": 0.7,
+   "prose": 0.975,
+   "yaml": 0.875,
+   "json": 0.775
+  }
+ },
+ "gate": true,
+ "baseline": 0.8166666666666667,
+ "h1": false,
+ "best": "yaml"
+}
